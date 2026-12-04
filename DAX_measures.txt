@@ -1,0 +1,21 @@
+Total Employees = DISTINCTCOUNT(Employees[EmployeeID])
+
+Active Employees = CALCULATE([Total Employees], KEEPFILTERS(Employees[Attrition] = "No"))
+
+Employees Left = CALCULATE([Total Employees], KEEPFILTERS(Employees[Attrition] = "Yes"))
+
+Attrition Share = DIVIDE([Employees Left], [Total Employees])
+
+Active Annual Payroll = CALCULATE(SUM(Employees[AnnualSalaryEUR]), KEEPFILTERS(Employees[Attrition] = "No"))
+
+Average Active Salary = CALCULATE(AVERAGE(Employees[AnnualSalaryEUR]), KEEPFILTERS(Employees[Attrition] = "No"))
+
+Average Satisfaction = AVERAGE(Employees[Satisfaction])
+
+Average Tenure = AVERAGE(Employees[TenureYears])
+
+Average Training Hours = AVERAGE(Employees[TrainingHours])
+
+Average Performance = AVERAGE(Employees[PerformanceRating])
+
+Tenure Band = SWITCH(TRUE(), Employees[TenureYears] < 2, "0–1", Employees[TenureYears] < 5, "2–4", Employees[TenureYears] < 10, "5–9", "10+")

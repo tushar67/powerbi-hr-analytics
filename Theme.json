@@ -1,0 +1,14 @@
+{
+  "name": "People Analytics",
+  "dataColors": [
+    "#176B87",
+    "#E08E45",
+    "#5B8E7D",
+    "#8B79AC",
+    "#C0565B",
+    "#8094A8"
+  ],
+  "background": "#F3F6FA",
+  "foreground": "#142D42",
+  "tableAccent": "#176B87"
+}
